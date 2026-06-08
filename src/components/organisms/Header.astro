@@ -1,0 +1,51 @@
+---
+import Button from '../atoms/Button.astro';
+import Logo from '../atoms/Logo.astro';
+import MobileMenu from '../../islands/MobileMenu';
+import type { Navigation } from '../../types/content';
+
+interface Props {
+  logo: string;
+  logoAlt: string;
+  navigation: Navigation;
+}
+
+const { logo, logoAlt, navigation } = Astro.props;
+---
+
+<header class="backdrop-blur-xl sticky top-0 z-50 bg-primary relative">
+  <nav
+    class="relative flex justify-between items-center w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4"
+    aria-label="Navegación principal"
+  >
+    <a href="#inicio" class="flex flex-col items-center h-14">
+      <Logo src={logo} alt={logoAlt} class="h-full" />
+    </a>
+
+    <ul class="hidden md:flex space-x-8 items-center">
+      {
+        navigation.links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                'text-label-sm tracking-[0.15em] uppercase transition-opacity duration-300 hover:opacity-80',
+                link.active
+                  ? 'text-on-primary font-bold border-b-2 border-on-primary pb-1'
+                  : 'text-on-primary',
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <Button href={navigation.cta.href} class="hidden md:inline-flex">
+      {navigation.cta.label}
+    </Button>
+
+    <MobileMenu client:load navigation={navigation} />
+  </nav>
+</header>

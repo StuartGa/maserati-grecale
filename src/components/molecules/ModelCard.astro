@@ -1,0 +1,23 @@
+---
+import Button from '../atoms/Button.astro';
+import type { CarModel } from '../../types/content';
+
+interface Props {
+  model: CarModel;
+}
+
+const { model } = Astro.props;
+---
+
+<div class="flex flex-col items-center">
+  <h3 class="text-label-sm text-primary uppercase tracking-[0.1em] mb-1">{model.name}</h3>
+  <p class="text-secondary text-headline-md mb-8">{model.year}</p>
+  <img
+    src={model.image}
+    alt={model.imageAlt}
+    class="w-full max-w-[300px] h-auto object-contain mb-8"
+    loading="lazy"
+  />
+  <p class="text-body-md text-on-surface-variant mb-8 px-4">{model.description}</p>
+  <Button class="mt-auto">CONÓCELO</Button>
+</div>

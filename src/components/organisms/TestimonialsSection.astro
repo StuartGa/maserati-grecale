@@ -1,0 +1,23 @@
+---
+import Section from '../templates/Section.astro';
+import TestimonialCarousel from '../../islands/TestimonialCarousel';
+import type { TestimonialsSection as TestimonialsContent } from '../../types/content';
+
+interface Props {
+  content: TestimonialsContent;
+}
+
+const { content } = Astro.props;
+---
+
+<Section
+  id="testimonios"
+  title={content.title}
+  centered
+  background="surface-bright"
+  class="border-t border-outline-variant/20 !max-w-none w-full"
+>
+  <div class="max-w-container-max mx-auto">
+    <TestimonialCarousel client:visible testimonials={content.testimonials} />
+  </div>
+</Section>

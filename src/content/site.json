@@ -1,0 +1,143 @@
+{
+  "brand": {
+    "name": "Maserati",
+    "logo": "/images/maserati-logo.png",
+    "logoAlt": "Maserati Logo"
+  },
+  "navigation": {
+    "links": [
+      { "label": "GRECALE 2026", "href": "#inicio", "active": true },
+      { "label": "MODELOS", "href": "#modelos" },
+      { "label": "LEASING", "href": "#leasing" },
+      { "label": "POR QUÉ MASERATI", "href": "#testimonios" },
+      { "label": "CONTÁCTANOS", "href": "#contacto" }
+    ],
+    "cta": { "label": "COTIZA AHORA", "href": "#cotiza" }
+  },
+  "hero": {
+    "eyebrow": "MASERATI GRECALE 2026",
+    "headline": ["ALMA ITALIANA", "CON IMPULSO"],
+    "subtitle": "Diseñada para quienes lideran el presente y marcan el camino hacia el futuro.",
+    "backgroundImage": "/images/hero.png",
+    "backgroundAlt": "Maserati Grecale plateado en paisaje",
+    "valueProps": [
+      { "icon": "shield", "title": "GARANTÍA", "description": "3 AÑOS / 100,000 km" },
+      { "icon": "build", "title": "MANTENIMIENTO", "description": "INCLUIDO" },
+      { "icon": "workspace_premium", "title": "EXPERIENCIA", "description": "MASERATI", "highlight": "100%" }
+    ],
+    "form": {
+      "title": "COTIZA TU GRECALE",
+      "subtitle": "Déjanos tus datos y un asesor se pondrá en contacto contigo.",
+      "securityNote": "Tu información está 100% segura y será tratada con confidencialidad."
+    }
+  },
+  "models": {
+    "title": "DESCUBRE TU GRECALE IDEAL",
+    "subtitle": "Tres versiones. Un mismo ADN, rendimiento, lujo y exclusividad.",
+    "models": [
+      {
+        "id": "gt",
+        "name": "GRECALE GT",
+        "year": "2026",
+        "description": "Versatilidad y elegancia en cada detalle. El equilibrio perfecto para tu día a día.",
+        "image": "/images/grecale-gt.jpg",
+        "imageAlt": "Maserati Grecale GT blanco"
+      },
+      {
+        "id": "modena",
+        "name": "GRECALE MODENA",
+        "year": "2026",
+        "description": "Más potencia, más carácter. Diseñada para quienes exigen más.",
+        "image": "/images/grecale-modena.jpg",
+        "imageAlt": "Maserati Grecale Modena gris oscuro"
+      },
+      {
+        "id": "trofeo",
+        "name": "GRECALE TROFEO",
+        "year": "2026",
+        "description": "El máximo desempeño de Maserati. Pura adrenalina, sin compromisos.",
+        "image": "/images/grecale-trofeo.jpg",
+        "imageAlt": "Maserati Grecale Trofeo azul profundo"
+      }
+    ]
+  },
+  "leasing": {
+    "title": "LEASING A LA MEDIDA DE TU EMPRESA",
+    "subtitle": "Soluciones de financiamiento flexibles que impulsan tu negocio y tu movilidad.",
+    "image": "/images/leasing.png",
+    "imageAlt": "Maserati Grecale frente a edificio corporativo",
+    "benefits": [
+      "Cuotas competitivas y fijas.",
+      "Beneficios fiscales para tu empresa.",
+      "Planes adaptados a tus necesidades.",
+      "Aprobación rápida y sencilla.",
+      "Asesoría personalizada en cada paso."
+    ],
+    "ctaLabel": "CONOCE MÁS SOBRE LEASING"
+  },
+  "testimonials": {
+    "title": "LO QUE DICEN NUESTROS CLIENTES",
+    "testimonials": [
+      {
+        "id": "1",
+        "quote": "El Grecale combina lujo, tecnología y desempeño como ningún otro. Ha superado mis expectativas.",
+        "author": "Andrés R.",
+        "role": "CEO, Sector Inmobiliario"
+      },
+      {
+        "id": "2",
+        "quote": "Una experiencia de compra excepcional y un servicio postventa impecable.",
+        "author": "Mariana A.",
+        "role": "Directora General, Sector Financiero"
+      },
+      {
+        "id": "3",
+        "quote": "Maserati refleja el éxito y la pasión en cada detalle. Estoy más que satisfecho.",
+        "author": "Javier L.",
+        "role": "Empresario, Sector Retail"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "La máxima expresión de la excelencia italiana. Cada Maserati es una obra maestra de ingeniería y diseño.",
+    "social": [
+      { "icon": "photo_camera", "href": "#", "label": "Instagram" },
+      { "icon": "language", "href": "#", "label": "Sitio web" },
+      { "icon": "groups", "href": "#", "label": "Comunidad" },
+      { "icon": "play_circle", "href": "#", "label": "YouTube" }
+    ],
+    "linkGroups": [
+      {
+        "title": "ENLACES RÁPIDOS",
+        "links": [
+          { "label": "Configura tu Maserati", "href": "#" },
+          { "label": "Encuentra un concesionario", "href": "#" },
+          { "label": "Servicios financieros", "href": "#" },
+          { "label": "Flotas y ventas", "href": "#" },
+          { "label": "Seminuevos certificados", "href": "#" }
+        ]
+      },
+      {
+        "title": "MODELOS",
+        "links": [
+          { "label": "Grecale", "href": "#modelos" },
+          { "label": "MC20", "href": "#" },
+          { "label": "GranTurismo", "href": "#" },
+          { "label": "Levante", "href": "#" },
+          { "label": "Ghibli", "href": "#" }
+        ]
+      }
+    ],
+    "contact": {
+      "address": ["Vale Ciro Menotti 322,", "41121 Modena, Italia"],
+      "phone": "+39 059 590511",
+      "email": "customercare@maserati.com"
+    },
+    "copyright": "© 2026 Maserati. Todos los derechos reservados.",
+    "legal": [
+      { "label": "POLÍTICA DE PRIVACIDAD", "href": "#" },
+      { "label": "AVISO LEGAL", "href": "#" },
+      { "label": "COOKIES", "href": "#" }
+    ]
+  }
+}

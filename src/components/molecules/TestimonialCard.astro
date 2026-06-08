@@ -1,0 +1,27 @@
+---
+import Icon from '../atoms/Icon.astro';
+import type { Testimonial } from '../../types/content';
+
+interface Props {
+  testimonial: Testimonial;
+  showBorder?: boolean;
+}
+
+const { testimonial, showBorder = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex flex-col items-center text-center p-6',
+    showBorder && 'md:border-r border-outline-variant/30',
+  ]}
+>
+  <div class="flex gap-1 text-secondary mb-6">
+    {Array.from({ length: 5 }).map(() => (
+      <Icon name="star" filled class="text-secondary" />
+    ))}
+  </div>
+  <p class="text-body-lg italic text-on-surface mb-6">"{testimonial.quote}"</p>
+  <p class="text-label-sm text-secondary uppercase tracking-widest">— {testimonial.author}</p>
+  <p class="text-sm text-outline mt-1">{testimonial.role}</p>
+</div>

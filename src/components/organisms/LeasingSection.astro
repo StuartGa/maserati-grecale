@@ -1,0 +1,39 @@
+---
+import Section from '../templates/Section.astro';
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+import type { LeasingSection as LeasingContent } from '../../types/content';
+
+interface Props {
+  content: LeasingContent;
+}
+
+const { content } = Astro.props;
+---
+
+<Section id="leasing" title={content.title} subtitle={content.subtitle} centered class="!pb-16">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="rounded-xl overflow-hidden aspect-[4/3] bg-surface-container-high relative">
+      <img
+        src={content.image}
+        alt={content.imageAlt}
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <div>
+      <ul class="space-y-6 mb-12">
+        {
+          content.benefits.map((benefit) => (
+            <li class="flex items-start gap-4">
+              <Icon name="check_circle" class="text-secondary text-2xl mt-1" />
+              <p class="text-body-lg text-on-surface">{benefit}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <Button>{content.ctaLabel}</Button>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,23 @@
+---
+import LandingLayout from '../components/templates/LandingLayout.astro';
+import Header from '../components/organisms/Header.astro';
+import HeroSection from '../components/organisms/HeroSection.astro';
+import ModelsSection from '../components/organisms/ModelsSection.astro';
+import LeasingSection from '../components/organisms/LeasingSection.astro';
+import TestimonialsSection from '../components/organisms/TestimonialsSection.astro';
+import Footer from '../components/organisms/Footer.astro';
+import { contentRepository } from '../lib/repositories/content';
+
+const site = contentRepository.getSiteContent();
+---
+
+<LandingLayout title="Maserati Grecale 2026">
+  <Header logo={site.brand.logo} logoAlt={site.brand.logoAlt} navigation={site.navigation} />
+  <main>
+    <HeroSection hero={site.hero} />
+    <ModelsSection content={site.models} />
+    <LeasingSection content={site.leasing} />
+    <TestimonialsSection content={site.testimonials} />
+  </main>
+  <Footer logo={site.brand.logo} logoAlt={site.brand.logoAlt} content={site.footer} />
+</LandingLayout>

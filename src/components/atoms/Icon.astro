@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+  filled?: boolean;
+}
+
+const { name, class: className = '', filled = false } = Astro.props;
+---
+
+<span
+  class={`material-symbols-outlined ${className}`}
+  style={filled ? 'font-variation-settings: "FILL" 1' : undefined}
+  aria-hidden="true"
+>
+  {name}
+</span>

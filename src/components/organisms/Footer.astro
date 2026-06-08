@@ -1,0 +1,96 @@
+---
+import Icon from '../atoms/Icon.astro';
+import Logo from '../atoms/Logo.astro';
+import type { FooterContent } from '../../types/content';
+
+interface Props {
+  logo: string;
+  logoAlt: string;
+  content: FooterContent;
+}
+
+const { logo, logoAlt, content } = Astro.props;
+---
+
+<footer id="contacto" class="bg-primary text-on-primary py-section-padding px-margin-mobile md:px-margin-desktop">
+  <div class="max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-16">
+      <div class="flex flex-col items-start">
+        <Logo src={logo} alt={logoAlt} class="h-12 mb-6" />
+        <p class="text-body-md opacity-80 leading-relaxed">{content.tagline}</p>
+        <div class="flex gap-4 mt-8">
+          {
+            content.social.map((item) => (
+              <a
+                href={item.href}
+                class="hover:opacity-60 transition-opacity"
+                aria-label={item.label}
+              >
+                <Icon name={item.icon} class="text-2xl" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        content.linkGroups.map((group) => (
+          <div>
+            <h4 class="text-label-sm font-bold mb-6 uppercase tracking-widest">{group.title}</h4>
+            <ul class="space-y-4 opacity-80 text-body-md">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} class="hover:underline">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div>
+        <h4 class="text-label-sm font-bold mb-6 uppercase tracking-widest">CONTACTO</h4>
+        <ul class="space-y-4 opacity-80 text-body-md">
+          <li class="flex items-start gap-2">
+            <Icon name="location_on" class="text-sm mt-1" />
+            <span>
+              {content.contact.address.map((line) => (
+                <>
+                  {line}
+                  <br />
+                </>
+              ))}
+            </span>
+          </li>
+          <li class="flex items-center gap-2">
+            <Icon name="call" class="text-sm" />
+            <span>{content.contact.phone}</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <Icon name="mail" class="text-sm" />
+            <a href={`mailto:${content.contact.email}`} class="hover:underline">
+              {content.contact.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+    >
+      <p class="text-label-sm opacity-60 uppercase tracking-wider">{content.copyright}</p>
+      <div class="flex gap-8 text-label-sm opacity-60 uppercase tracking-wider">
+        {
+          content.legal.map((item) => (
+            <a href={item.href} class="hover:opacity-100 transition-opacity">
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>

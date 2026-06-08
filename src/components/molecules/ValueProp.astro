@@ -1,0 +1,26 @@
+---
+import Icon from '../atoms/Icon.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  highlight?: string;
+  onDark?: boolean;
+}
+
+const { icon, title, description, highlight, onDark = false } = Astro.props;
+---
+
+<div class="flex items-center gap-3">
+  <Icon name={icon} class="text-secondary-fixed text-3xl" />
+  <div>
+    <p class:list={['text-label-sm uppercase', onDark ? 'text-on-primary' : 'text-primary']}>
+      {title}
+    </p>
+    <p class:list={['text-sm', onDark ? 'text-on-primary/80' : 'text-on-surface-variant']}>
+      {highlight && <span class="text-secondary-fixed">{highlight} </span>}
+      {description}
+    </p>
+  </div>
+</div>

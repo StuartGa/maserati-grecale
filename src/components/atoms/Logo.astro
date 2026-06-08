@@ -1,0 +1,16 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+}
+
+const { src, alt, class: className = 'h-14' } = Astro.props;
+---
+
+<img
+  src={src}
+  alt={alt}
+  class:list={['w-auto object-contain', className]}
+  decoding="async"
+/>
